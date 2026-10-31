@@ -20,7 +20,7 @@
     bash-language-server
 
     # Latex
-    ltex-ls
+    ltex-ls-plus
     icu
 
     markdownlint-cli2
