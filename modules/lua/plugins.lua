@@ -24,6 +24,37 @@ require("lazy").setup({
 			priority = 1000,
 			opts = {
 				flavour = "mocha",
+				-- KDE Breeze Dark / Konsole palette
+				color_overrides = {
+					mocha = {
+						rosewater = "#fcfcfc",
+						flamingo = "#f2b6b3",
+						pink = "#c678c3",
+						mauve = "#9b59b6",
+						red = "#ed1515",
+						maroon = "#c0392b",
+						peach = "#f67400",
+						yellow = "#fdbc4b",
+						green = "#1cdc9a",
+						teal = "#1abc9c",
+						sky = "#3daee9",
+						sapphire = "#1d99f3",
+						blue = "#3daee9",
+						lavender = "#b8a4df",
+						text = "#fcfcfc",
+						subtext1 = "#c5c8c6",
+						subtext0 = "#a0a7a9",
+						overlay2 = "#95a5a6",
+						overlay1 = "#7f8c8d",
+						overlay0 = "#697577",
+						surface2 = "#4f5759",
+						surface1 = "#3d4446",
+						surface0 = "#31363b",
+						base = "#232627",
+						mantle = "#1b1e20",
+						crust = "#171a1b",
+					},
+				},
 			},
 		}, -- 关闭默认 yanky 与系统剪贴板环的同步，避免 KDE/Klipper 焦点干扰
 		{
