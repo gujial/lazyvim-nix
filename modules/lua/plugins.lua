@@ -1,3 +1,22 @@
+-- SSH 会话通过 OSC 52 使用客户端终端剪贴板。
+if vim.env.SSH_CONNECTION then
+	vim.g.clipboard = "osc52"
+	-- 不将普通 p/d/c 绑定到客户端剪贴板，避免读取请求和意外覆盖。
+	vim.opt.clipboard = ""
+
+	local osc52 = require("vim.ui.clipboard.osc52")
+	vim.api.nvim_create_autocmd("TextYankPost", {
+		group = vim.api.nvim_create_augroup("SshClipboard", { clear = true }),
+		callback = function()
+			local event = vim.v.event
+			-- 普通 y/yy 同步到客户端，显式寄存器仍保留原语义。
+			if event.operator == "y" and event.regname == "" then
+				osc52.copy("+")(event.regcontents, event.regtype)
+			end
+		end,
+	})
+end
+
 require("lazy").setup({
 	defaults = {
 		lazy = true,
