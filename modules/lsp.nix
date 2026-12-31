@@ -18,6 +18,7 @@
 
     # Bash
     bash-language-server
+    shfmt
 
     # Latex
     ltex-ls-plus
@@ -31,6 +32,7 @@
 
     # TypeScript/JavaScript
     vtsls
+    prettier
 
     # Dart
     dart
@@ -39,6 +41,9 @@
     jdt-language-server
     jdk
     lombok
+
+    # Kotlin
+    ktlint
 
     # Nix
     nil

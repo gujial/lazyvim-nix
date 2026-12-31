@@ -519,6 +519,16 @@ require("lazy").setup({
 			"stevearc/conform.nvim",
 			opts = function(_, opts)
 				opts.formatters_by_ft = opts.formatters_by_ft or {}
+				-- Nix 提供格式化器，避免依赖 Mason 或每台机器的 LazyExtras 配置。
+				opts.formatters_by_ft.kotlin = { "ktlint" }
+				opts.formatters_by_ft.sh = opts.formatters_by_ft.sh or { "shfmt" }
+				opts.formatters_by_ft.nix = opts.formatters_by_ft.nix or { "nixfmt" }
+				for _, ft in ipairs({
+					"javascript", "javascriptreact", "typescript", "typescriptreact",
+					"json", "jsonc", "html", "css", "scss", "vue", "yaml", "markdown",
+				}) do
+					opts.formatters_by_ft[ft] = opts.formatters_by_ft[ft] or { "prettier" }
+				end
 				opts.formatters_by_ft.cs = { "dotnet_format" }
 
 				opts.formatters = opts.formatters or {}
